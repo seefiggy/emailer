@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Email Compressor</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300..700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="app">
+      <div class="card">
+
+        <div class="header">
+          <h1>Email Compressor</h1>
+          <p class="subtext">Drop a folder of JPGs below, set your target size, and compress.</p>
+        </div>
+
+        <button id="drop-zone" type="button" class="drop-zone">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+            <path d="M3 7a2 2 0 0 1 2-2h3.172a2 2 0 0 1 1.414.586l1.828 1.828A2 2 0 0 0 12.828 8H19a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7z"/>
+          </svg>
+          <span class="drop-title">Drop folder here</span>
+          <span class="drop-sub">or click to choose</span>
+          <span id="folder-path" class="folder-badge">No folder selected</span>
+        </button>
+
+        <div class="row">
+          <label class="field">
+            <span>Target size (MB)</span>
+            <input id="target-mb" type="number" min="1" step="1" value="20" />
+          </label>
+          <label class="field">
+            <span>Preset</span>
+            <select id="preset">
+              <option value="attachments">Email attachments</option>
+              <option value="inline">Inline email body</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="actions">
+          <button id="compress-btn" class="btn-primary" type="button">Compress</button>
+          <button id="open-btn" class="btn-secondary" type="button" disabled>Open output folder</button>
+        </div>
+
+        <div id="status" class="status">Ready.</div>
+
+        <div id="stats" class="stats hidden">
+          <div class="stat"><span>Images</span><strong id="stat-count">—</strong></div>
+          <div class="stat"><span>Original</span><strong id="stat-original">—</strong></div>
+          <div class="stat"><span>Compressed</span><strong id="stat-compressed">—</strong></div>
+          <div class="stat"><span>Quality</span><strong id="stat-quality">—</strong></div>
+          <div class="stat"><span>Max dimension</span><strong id="stat-dim">—</strong></div>
+        </div>
+
+      </div>
+    </main>
+    <script type="module" src="./main.js"></script>
+  </body>
+</html>

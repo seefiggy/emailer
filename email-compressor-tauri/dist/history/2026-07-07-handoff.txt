@@ -1,0 +1,59 @@
+Email Compressor Tauri — Handoff
+Date: 2026-07-07
+
+PROJECT SUMMARY
+  Simple macOS Tauri desktop app. Takes a folder of JPG/JPEG stills,
+  compresses iteratively until total output fits under a user-set MB target,
+  exports into SOURCE_FOLDER/compressed.
+
+TECH STACK
+  - Tauri v2 (Rust backend + webview frontend)
+  - Plain HTML/CSS/JS frontend (no framework)
+  - Rust image crate (v0.25) for JPEG compression and resize
+  - @tauri-apps/plugin-dialog for folder picker
+  - @tauri-apps/plugin-opener for open-in-Finder
+  - @tauri-apps/api/webview for native drag-drop events
+
+NAMING CONVENTIONS
+  - Rust command:   compress_folder (snake_case)
+  - JS invocation:  invoke("compress_folder", { sourceFolder, targetMb, preset })
+  - Output folder:  SOURCE_FOLDER/compressed
+  - Window label:   main
+
+LOGIC IMPLEMENTED
+  - collect_jpegs: scans a directory for .jpg/.jpeg files
+  - compress_pass: compresses all files at given quality + max dimension
+  - compress_folder: iterates quality down first, then dimension, until target bytes met
+  - open_output_folder: opens the output folder in Finder via macOS `open` command
+  - Frontend drag-drop: getCurrentWebview().onDragDropEvent() watching for type=="drop"
+  - Frontend folder picker: @tauri-apps/plugin-dialog open() with directory:true
+  - Preset defaults: attachments (88q, 2400px, 20MB), inline (75q, 1600px, 10MB)
+
+ITEMS FIXED OR ADDED IN THIS SESSION
+  - Created full project from scratch in GitHub repo seefiggy/emailer
+  - Fixed drag-drop by switching from generic Tauri event listeners to
+    getCurrentWebview().onDragDropEvent() which is the correct Tauri v2 API
+  - dragDropEnabled set to false in tauri.conf.json (required for macOS)
+  - Capabilities file wired with dialog:allow-open and opener:allow-open-path
+  - Rust backend lib.rs uses serde Deserialize on CompressArgs with camelCase rename
+  - JPEG re-encoding uses JpegEncoder::new_with_quality for quality control
+  - Output folder is cleared before each run for clean state
+  - Stats panel added to UI (hidden until compress completes)
+
+IMMEDIATE NEXT STEPS
+  1. Clone repo on target machine: git clone https://github.com/seefiggy/emailer.git
+  2. cd emailer/email-compressor-tauri
+  3. npm install
+  4. npm run dev
+  5. Test folder picker (click drop area)
+  6. Test drag-and-drop from Finder
+  7. Test compress and open output folder
+  8. If drag-drop still fails: open devtools (Cmd+Alt+I), check console for
+     [drag-drop] raw payload log to confirm events are arriving
+
+USAGE NOTES
+  - dragDropEnabled: false is intentional and required — do not change
+  - Drag a FOLDER from Finder, not individual files
+  - The compressed folder is wiped on each run
+  - If target MB cannot be reached, best-effort result is still exported
+  - Build icons are empty — add icons before shipping a production build

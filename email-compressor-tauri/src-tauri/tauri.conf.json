@@ -1,0 +1,31 @@
+{
+  "productName": "email-compressor-tauri",
+  "version": "0.1.0",
+  "identifier": "com.emailer.compressor",
+  "build": {
+    "frontendDist": "../src"
+  },
+  "app": {
+    "windows": [
+      {
+        "label": "main",
+        "title": "Email Compressor",
+        "width": 800,
+        "height": 700,
+        "resizable": true,
+        "dragDropEnabled": false
+      }
+    ],
+    "security": {
+      "csp": null
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": "all",
+    "icon": []
+  },
+  "plugins": {
+    "opener": {}
+  }
+}
